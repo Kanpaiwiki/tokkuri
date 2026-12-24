@@ -1,6 +1,7 @@
 {
   "name": "tokkuri",
   "description": "Tokkuri — bot de Discord de KanpaiWiki",
+  "license": "MIT",
   "private": true,
   "version": "0.1.0",
   "type": "module",
