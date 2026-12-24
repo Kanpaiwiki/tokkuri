@@ -1,46 +1,79 @@
-# Tokkuri — bot de Discord de KanpaiWiki
+<div align="center">
 
-Comandos de barra para consultar KanpaiWiki desde Discord. Node + TypeScript (sin compilar:
-Node quita los tipos) y [discord.js](https://discord.js.org). Solo habla con la **API
-pública** (`/api/public/v1`), como cualquier app de terceros.
+<img src=".github/assets/banner.png" alt="Tokkuri, el bot de Discord de KanpaiWiki" width="100%">
 
-## Comandos
+<br><br>
 
-| Comando | Qué enseña |
-|---|---|
-| `/anime` `/manga` `/serie` `/pelicula` | Ficha de la obra, con autocompletado |
-| `/personaje` `/persona` `/estudio` | Lo mismo para el resto del catálogo |
-| `/calendario` | Emisiones por día (hora peninsular), hasta siete días |
-| `/perfil` `/lista` | Datos públicos de un usuario |
+**¿Cuántos episodios tenía? ¿Qué sale hoy? ¿De qué me suena esa voz?**<br>
+Pregúntaselo a Tokkuri y sigue con la conversación.
 
-Los avisos en canales (episodios, estrenos, tráilers) **no** los manda el bot, sino la API
-de Laravel con webhooks: `App\Services\Discord\DiscordAnnouncer` y `DISCORD_WEBHOOK_*`.
+[![Pruébalo en Discord](https://img.shields.io/badge/Pruébalo_en_Discord-d75c77?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/9WjnB3fWXu)
+[![Visita KanpaiWiki](https://img.shields.io/badge/Visita_KanpaiWiki-5b7fa5?style=for-the-badge)](https://kanpaiwiki.com)
 
-## Crear el bot en Discord
+</div>
 
-1. En el [portal de desarrolladores](https://discord.com/developers/applications), «New
-   Application» → **Bot** → copiar el token. No hace falta ningún «Privileged Intent».
-2. **Installation** (o OAuth2 → URL Generator): permisos `bot` y `applications.commands`, y
-   abrir el enlace para invitarlo. No necesita permisos de servidor.
-3. Id del servidor: modo desarrollador en Discord → clic derecho en el servidor → «Copiar ID».
+<br>
 
-## Desarrollo
+## 🌸 Busca cualquier cosa
 
-```bash
-cp .env.example .env   # DISCORD_TOKEN y DISCORD_GUILD_ID
-npm install
-npm run dev            # reinicia al guardar
-npm run check          # tipos
-npm test
-```
+Escribe `/anime` y las primeras letras del título, en el idioma que quieras. Tokkuri te va
+sugiriendo y, al elegir, te enseña la ficha: nota, episodios, estreno, estudio y géneros.
 
-O con el resto del proyecto, desde la raíz: `COMPOSE_PROFILES=discord` y el token en `.env`.
-Mejor una aplicación de Discord aparte para desarrollo: con el mismo token, local y
-producción responderían a la vez.
+También sabe de mangas, series, películas, personajes, estudios y de la gente que hay
+detrás.
 
-Al arrancar registra los comandos. Con `DISCORD_GUILD_ID` solo en ese servidor.
+<div align="center">
+<img src=".github/assets/ficha.png" alt="Ficha de Sousou no Frieren en Discord, con nota, episodios, temporada, estudio y géneros" width="540">
+</div>
 
-En local Discord no puede cargar las imágenes (`*.localdev` no es accesible desde fuera).
+<br>
 
-`npm run labels` actualiza `src/data/labels.json` (géneros, formatos, estados…) desde
-`apps/contribuir`; ejecutarlo al cambiar un diccionario.
+## 📅 Mira qué sale hoy
+
+Con `/calendario` ves los episodios del día y, con un botón, los de los siguientes. Las horas
+salen en tu hora local, vivas donde vivas.
+
+<div align="center">
+<img src=".github/assets/calendario.png" alt="Programación de hoy en Discord, con la hora y el número de cada episodio" width="540">
+</div>
+
+<br>
+
+## 🍶 Todo lo que puedes pedirle
+
+| Escribe… | …y te enseña |
+|:--|:--|
+| `/anime` `/manga` `/serie` `/pelicula` | La ficha de una obra |
+| `/personaje` | Un personaje y dónde aparece |
+| `/persona` | Seiyuus, actores y staff, con sus trabajos |
+| `/estudio` | Un estudio o una editorial, con sus obras |
+| `/calendario` | Los episodios de hoy y de los próximos días |
+| `/perfil` | El perfil de alguien en KanpaiWiki y lo que está viendo |
+| `/lista` | Su lista: lo que ve, lo que ha completado, lo que tiene pendiente… |
+
+## 🔒 Lo privado sigue siendo privado
+
+- No tienes que conectar tu cuenta ni dar ningún permiso.
+- Solo enseña lo que ya es público en KanpaiWiki. Si tu perfil es privado, no lo muestra.
+- No lee los mensajes del servidor: solo responde cuando usas uno de sus comandos.
+
+## 💬 ¿Dónde está?
+
+Tokkuri vive en el [**servidor de Discord de KanpaiWiki**](https://discord.com/invite/9WjnB3fWXu).
+Entra, escribe `/` y pruébalo. Si te atascas, tienes la
+[página de ayuda](https://kanpaiwiki.com/help/using/discord).
+
+¿Algo no funciona o se te ocurre una idea? [Cuéntanoslo aquí](https://github.com/Kanpaiwiki/tokkuri/issues).
+
+<br>
+
+<div align="center">
+
+---
+
+**¿Por qué «Tokkuri»?** Un *tokkuri* (徳利) es la jarrita con la que se sirve el sake.<br>
+En KanpaiWiki brindamos por el anime, y alguien tenía que servir. *Kanpai!* 🍶
+
+<sub>¿Vienes a ver el código? Empieza por la <a href="docs/desarrollo.md">guía de desarrollo</a>.</sub>
+
+</div>
