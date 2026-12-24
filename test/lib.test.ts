@@ -6,6 +6,7 @@ import { scheduleLines } from '../src/commands/schedule.ts'
 import { parseId } from '../src/commands/search.ts'
 import { addDays, dayOf, startOfDay } from '../src/lib/days.ts'
 import { joinLines, link, partialDate } from '../src/lib/format.ts'
+import { seasonOf, shiftSeason } from '../src/lib/seasons.ts'
 
 test('un título numérico no se confunde con un id', () => {
   assert.equal(parseId('id:86'), 86)
@@ -21,6 +22,13 @@ test('los días empiezan a medianoche peninsular, también con cambio de hora', 
   assert.equal(startOfDay('2026-10-26').toISOString(), '2026-10-25T23:00:00.000Z')
   assert.equal(dayOf(new Date('2026-12-31T23:30:00Z')), '2027-01-01')
   assert.equal(addDays('2026-12-31', 1), '2027-01-01')
+})
+
+test('temporadas: hora peninsular y cambio de año', () => {
+  assert.deepEqual(seasonOf(new Date('2026-12-24T12:00:00Z')), { name: 'FALL', year: 2026 })
+  assert.deepEqual(seasonOf(new Date('2026-12-31T23:30:00Z')), { name: 'WINTER', year: 2027 })
+  assert.deepEqual(shiftSeason({ name: 'FALL', year: 2026 }, 1), { name: 'WINTER', year: 2027 })
+  assert.deepEqual(shiftSeason({ name: 'WINTER', year: 2026 }, -1), { name: 'FALL', year: 2025 })
 })
 
 test('fechas parciales', () => {
@@ -49,6 +57,7 @@ test('los episodios que salen a la vez van en una línea', () => {
 
 test('están todos los comandos', () => {
   assert.deepEqual([...commands.keys()], [
-    'anime', 'manga', 'serie', 'pelicula', 'personaje', 'persona', 'estudio', 'calendario', 'perfil', 'lista',
+    'anime', 'manga', 'serie', 'pelicula', 'personaje', 'persona', 'estudio', 'calendario', 'temporada', 'season', 'perfil', 'lista',
+    'vincular', 'desvincular', 'viendo', 'avisos',
   ])
 })

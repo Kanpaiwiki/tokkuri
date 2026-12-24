@@ -48,13 +48,25 @@ salen en tu hora local, vivas donde vivas.
 | `/persona` | Seiyuus, actores y staff, con sus trabajos |
 | `/estudio` | Un estudio o una editorial, con sus obras |
 | `/calendario` | Los episodios de hoy y de los próximos días |
+| `/temporada` o `/season` | Los animes de esta temporada, o de la que elijas |
 | `/perfil` | El perfil de alguien en KanpaiWiki y lo que está viendo |
 | `/lista` | Su lista: lo que ve, lo que ha completado, lo que tiene pendiente… |
 
+## 🔗 Conecta tu cuenta, si quieres
+
+Con `/vincular` unes tu cuenta de KanpaiWiki en un minuto, y puedes pedirle más cosas:
+
+| Escribe… | …y Tokkuri |
+|:--|:--|
+| `/viendo` | Te enseña lo que tienes a medias, con un botón **+1** para apuntar el siguiente episodio |
+| `/avisos` | Te escribe por privado cuando hay novedades de lo que sigues |
+| `/desvincular` | Olvida tu cuenta |
+
 ## 🔒 Lo privado sigue siendo privado
 
-- No tienes que conectar tu cuenta ni dar ningún permiso.
-- Solo enseña lo que ya es público en KanpaiWiki. Si tu perfil es privado, no lo muestra.
+- Para consultar no tienes que conectar tu cuenta ni dar ningún permiso.
+- Si la conectas, lo que te responde `/viendo` solo lo ves tú.
+- A los demás solo les enseña lo que ya es público en KanpaiWiki. Si tu perfil es privado, no lo muestra.
 - No lee los mensajes del servidor: solo responde cuando usas uno de sus comandos.
 
 ## 💬 ¿Dónde está?

@@ -71,3 +71,21 @@ export interface User { id: number, username: string, avatar: ImageSet | null, b
 export interface ListEntry { media: Media, status: ListStatus | null, score: number | null, progress: number | null }
 
 export interface Page<T> { data: T[], meta: { next_cursor: string | null, has_more: boolean } }
+
+export interface Notification {
+  id: string
+  kind: string
+  message: string
+  url: string | null
+  image: string | null
+  details: {
+    title: string | null
+    episode: number | null
+    premiere: (PartialDate & { season: string | null }) | null
+  }
+  read: boolean
+  created_at: string
+}
+
+/** `expires`: instante en ms */
+export interface TokenSet { access: string, refresh: string, expires: number }

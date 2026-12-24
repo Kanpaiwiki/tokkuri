@@ -117,6 +117,14 @@ function entryLine({ media, progress, score }: ListEntry): string {
   return parts.join(' · ')
 }
 
+export function watchingEmbed(entries: ListEntry[], type: MediaType, page: number, lastPage: number): EmbedBuilder {
+  return new EmbedBuilder()
+    .setTitle(`${listStatusLabel('WATCHING', type)}: ${label('type', type)}`)
+    .setColor(color(null))
+    .setDescription(entries.length ? joinLines(entries.map(entryLine)) : 'No tienes nada en curso.')
+    .setFooter({ text: lastPage > 0 ? `Página ${page + 1} de ${lastPage + 1} · KanpaiWiki` : 'KanpaiWiki' })
+}
+
 export function listEmbed(user: User, type: MediaType, status: string | null, entries: ListEntry[], hasMore: boolean): EmbedBuilder {
   const lines = entries.map(entry => status || !entry.status
     ? entryLine(entry)
