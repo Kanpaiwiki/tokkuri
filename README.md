@@ -8,7 +8,7 @@
 Pregúntaselo a Tokkuri y sigue con la conversación.
 
 [![Pruébalo en Discord](https://img.shields.io/badge/Pruébalo_en_Discord-d75c77?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/9WjnB3fWXu)
-[![Visita KanpaiWiki](https://img.shields.io/badge/Visita_KanpaiWiki-5b7fa5?style=for-the-badge)](https://kanpaiwiki.com)
+[![Ver en KanpaiWiki](https://img.shields.io/badge/Ver_en_KanpaiWiki-5b7fa5?style=for-the-badge)](https://kanpaiwiki.com/apps#tokkuri)
 
 </div>
 
